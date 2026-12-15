@@ -15,10 +15,10 @@ Build the vocabulary PWA in five phases. Each phase ends with a working, verifia
 
 ## Phase 2 — App shell and word management
 
-- [ ] Scaffold React + TypeScript + Vite.
-- [ ] Add Supabase client and sign-in screen.
-- [ ] Build the word list.
-- [ ] Build add, edit, and delete for word + meaning.
+- [x] Scaffold React + TypeScript + Vite.
+- [x] Add Supabase client and sign-in screen.
+- [x] Build the word list.
+- [x] Build add, edit, and delete for word + meaning.
 - [ ] Verify data appears in Supabase and survives reload.
 
 **Done when:** words can be managed from the browser.

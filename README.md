@@ -2,7 +2,6 @@
 
 A personal English vocabulary flashcard app with spaced repetition, usable on iPhone and computer from the same account.
 
-It is a work in progress. Phase 1 (Supabase database setup) is complete; the app itself is not built yet.
 
 ## Stack
 
@@ -25,12 +24,36 @@ plan.md                         phase-by-phase implementation plan
 supabase/migrations/0001_init.sql  tables, RLS policies, review function
 ```
 
+## Run locally
+
+1. Create `.env` from the example and fill in your Supabase project URL and publishable key:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Install and start:
+
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+3. Open the printed local URL and sign in with the account created in Phase 1.
+
+## Tests
+
+```bash
+npm test          # single run
+npm run test:watch
+```
+
 ## Status
 
 | Phase | Description | Status |
 |---|---|---|
 | 1 | Supabase schema, RLS, review function | Done |
-| 2 | React app, sign-in, word management | Not started |
+| 2 | React app, sign-in, word management | In progress (awaiting verification) |
 | 3 | Study flow and FSRS scheduling | Not started |
 | 4 | PWA and deployment | Not started |
 | 5 | Backups | Not started |
