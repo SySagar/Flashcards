@@ -133,8 +133,34 @@ button:disabled {
   font-size: 0.9rem;
 }
 
-.form-error {
-  margin: 0.4rem 0 0;
+.global-error {
+  position: fixed;
+  top: 0.75rem;
+  left: 50%;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(640px, calc(100% - 2rem));
+  padding: 0.75rem 1rem;
+  transform: translateX(-50%);
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #b91c1c;
+  box-shadow: 0 8px 24px rgb(15 23 42 / 12%);
+  font-size: 0.9rem;
+}
+
+.error-dismiss {
+  flex: 0 0 auto;
+  padding: 0 0.3rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
 }
 
 .field-error {
@@ -171,6 +197,62 @@ label {
   gap: 1rem;
   margin-bottom: 1rem;
 }
+
+.tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tab {
+  padding: 0.5rem 0.15rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #64748b;
+}
+
+.tab.active {
+  color: #0f172a;
+  border-bottom-color: #2563eb;
+}
+
+.study-card {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+}
+
+.study-word {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.study-meaning {
+  font-size: 1.1rem;
+  color: #334155;
+  white-space: pre-wrap;
+}
+
+.study-card .row-actions {
+  justify-content: center;
+  margin-top: 0.25rem;
+}
+
+.study-progress {
+  margin-top: 0.35rem;
+}
+
+.empty-state {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+  padding: 1.5rem 1.25rem;
+}
+
 
 .word-form {
   display: grid;
@@ -212,6 +294,11 @@ label {
   display: flex;
   gap: 0.5rem;
   margin-top: 0.55rem;
+}
+
+.row-actions form {
+  display: flex;
+  margin: 0;
 }
 
 .empty {

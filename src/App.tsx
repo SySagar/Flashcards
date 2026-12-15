@@ -2,14 +2,13 @@ import { useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { isSupabaseConfigured } from './lib/config'
 import { authService } from './services/auth.service'
-import { useAppStore } from './stores/app.store'
+import { Home } from './components/Home'
+import { GlobalFeedback } from './components/GlobalFeedback'
 import { Login } from './components/Login'
-import { Words } from './components/Words'
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(null)
   const [ready, setReady] = useState(!isSupabaseConfigured)
-  const isLoading = useAppStore((state) => state.isLoading)
 
   useEffect(() => {
     if (!isSupabaseConfigured) return
@@ -22,7 +21,7 @@ export default function App() {
 
   return (
     <>
-      {isLoading && <div className="loading-bar" role="progressbar" aria-label="Working" />}
+      <GlobalFeedback />
       {renderContent(ready, session)}
     </>
   )
@@ -32,7 +31,7 @@ function renderContent(ready: boolean, session: Session | null) {
   if (!isSupabaseConfigured) return <SetupNotice />
   if (!ready) return <p className="center muted">Loading…</p>
   if (!session) return <Login />
-  return <Words userId={session.user.id} email={session.user.email ?? ''} />
+  return <Home userId={session.user.id} email={session.user.email ?? ''} />
 }
 
 function SetupNotice() {

@@ -1,7 +1,6 @@
 import { useId } from 'react'
 import { useFormik } from 'formik'
 import type { FormikErrors } from 'formik'
-import { getErrorMessage } from '../errors/app-error'
 
 export interface WordValues {
   word: string
@@ -43,8 +42,8 @@ export function WordForm({
       try {
         await onSave({ word: values.word.trim(), meaning: values.meaning.trim() })
         helpers.resetForm()
-      } catch (error) {
-        helpers.setStatus(getErrorMessage(error))
+      } catch {
+        // runWithLoading publishes service errors to the global error banner.
       }
     },
   })
@@ -80,8 +79,6 @@ export function WordForm({
       {formik.touched.meaning && formik.errors.meaning && (
         <p className="field-error">{formik.errors.meaning}</p>
       )}
-
-      {formik.status && <p className="error form-error">{formik.status}</p>}
 
       <div className="row-actions">
         <button type="submit" className="primary" disabled={formik.isSubmitting}>

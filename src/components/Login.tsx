@@ -1,6 +1,5 @@
 import { useFormik } from 'formik'
 import type { FormikErrors } from 'formik'
-import { getErrorMessage } from '../errors/app-error'
 import { authService } from '../services/auth.service'
 import { runWithLoading } from '../stores/app.store'
 
@@ -23,11 +22,11 @@ export function Login() {
       if (!values.password) errors.password = 'Password is required.'
       return errors
     },
-    async onSubmit(values, helpers) {
+    async onSubmit(values) {
       try {
         await runWithLoading(() => authService.signIn(values.email.trim(), values.password))
-      } catch (error) {
-        helpers.setStatus(getErrorMessage(error))
+      } catch {
+        // runWithLoading publishes service errors to the global error banner.
       }
     },
   })
@@ -65,8 +64,6 @@ export function Login() {
         {formik.touched.password && formik.errors.password && (
           <p className="field-error">{formik.errors.password}</p>
         )}
-
-        {formik.status && <p className="error form-error">{formik.status}</p>}
 
         <button type="submit" className="primary" disabled={formik.isSubmitting}>
           {formik.isSubmitting ? 'Signing in…' : 'Sign in'}

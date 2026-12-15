@@ -7,6 +7,9 @@ export type AppErrorCode =
   | 'CARD_CREATE_FAILED'
   | 'CARD_UPDATE_FAILED'
   | 'CARD_DELETE_FAILED'
+  | 'DUE_CARDS_LOAD_FAILED'
+  | 'DAILY_COUNTS_LOAD_FAILED'
+  | 'REVIEW_SUBMIT_FAILED'
   | 'UNKNOWN'
 
 interface AppErrorOptions {

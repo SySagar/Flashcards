@@ -20,7 +20,7 @@ cards + review_log
 | Area | Choice |
 |---|---|
 | App | Responsive PWA, installable to the iPhone Home Screen from Safari |
-| Frontend | React + TypeScript + Vite |
+| Frontend | React + TypeScript + Vite; Formik for forms; Zustand for shared loading and API errors |
 | Scheduling | `ts-fsrs`, FSRS-7, 90% initial desired retention |
 | Database | Supabase PostgreSQL (free tier) |
 | Login | One Supabase email-and-password account |
@@ -87,6 +87,13 @@ Two tables, both owned by `user_id`.
 - Every table has RLS enabled with policies requiring `user_id = auth.uid()` for select, insert, update, and delete.
 - Table grants are limited to the `authenticated` role; the `anon` role gets no app-table access.
 - The Supabase **secret key** is never shipped to the browser. It is used only by the backup job and stored in GitHub Actions Secrets.
+
+## UI state and feedback
+
+- Form field values, validation errors, and submit status are owned by Formik.
+- Zustand tracks shared in-flight operations and a dismissible global API-error message.
+- Screen-local `hasLoaded` flags distinguish the initial fetch from a genuinely empty result; they do not duplicate API error or request state.
+- Services throw typed `AppError`s. `runWithLoading` centralizes global loading and error feedback while components retain only the state needed to render their data.
 
 ## Atomic review write
 

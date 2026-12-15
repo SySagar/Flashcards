@@ -25,12 +25,14 @@ Build the vocabulary PWA in five phases. Each phase ends with a working, verifia
 
 ## Phase 3 — Study flow and FSRS
 
-- [ ] Add `ts-fsrs` with FSRS-7 and 90% desired retention.
-- [ ] Query due cards, oldest due first.
-- [ ] Build the reveal flow: word -> reveal meaning -> **Forgot** / **Remembered**.
-- [ ] Map Forgot to `Again` and Remembered to `Good`.
-- [ ] Persist resulting state, due date, and review log through `submit_review`.
-- [ ] Record `scheduler_version` on each card.
+- [x] Add `ts-fsrs` with FSRS-7 and 90% desired retention.
+- [x] Query due cards, oldest due first.
+- [x] Build the reveal flow: word -> reveal meaning -> **Forgot** / **Remembered**.
+- [x] Map Forgot to `Again` and Remembered to `Good`.
+- [x] Persist resulting state, due date, and review log through `submit_review`.
+- [x] Record `scheduler_version` on each card.
+- [x] Daily limits: 5 new / 60 reviews, reset at 05:00 IST, with **Study extra**.
+- [x] Add review-log retention: delete logs older than 15 days via `pg_cron`.
 
 **Done when:** reviews reschedule cards correctly and history is recorded.
 
