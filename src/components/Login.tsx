@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useFormik } from 'formik'
 import type { FormikErrors } from 'formik'
 import { authService } from '../services/auth.service'
@@ -14,6 +15,7 @@ const initialValues: LoginValues = {
 }
 
 export function Login() {
+  const [passwordVisible, setPasswordVisible] = useState(false)
   const formik = useFormik<LoginValues>({
     initialValues,
     validate(values) {
@@ -52,15 +54,26 @@ export function Login() {
         )}
 
         <label htmlFor="password">Password</label>
-        <input
-          id="password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          value={formik.values.password}
-          onChange={formik.handleChange}
-          onBlur={formik.handleBlur}
-        />
+        <div className="password-field">
+          <input
+            id="password"
+            name="password"
+            type={passwordVisible ? 'text' : 'password'}
+            autoComplete="current-password"
+            value={formik.values.password}
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+          />
+          <button
+            type="button"
+            className="password-toggle"
+            aria-label={passwordVisible ? 'Hide password' : 'Show password'}
+            aria-pressed={passwordVisible}
+            onClick={() => setPasswordVisible((visible) => !visible)}
+          >
+            {passwordVisible ? 'Hide' : 'Show'}
+          </button>
+        </div>
         {formik.touched.password && formik.errors.password && (
           <p className="field-error">{formik.errors.password}</p>
         )}

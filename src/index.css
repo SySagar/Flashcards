@@ -185,6 +185,26 @@ button:disabled {
   margin-top: 0.75rem;
 }
 
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 4.5rem;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  padding: 0.35rem 0.5rem;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #2563eb;
+  font-size: 0.85rem;
+}
+
 label {
   font-size: 0.85rem;
   font-weight: 600;
