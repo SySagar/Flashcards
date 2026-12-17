@@ -27,7 +27,7 @@ cards + review_log
 | Access control | Row Level Security (RLS), one row owner per user |
 | Hosting | Cloudflare Pages Free (free `*.pages.dev` address) |
 | Offline study | Not included in v1; studying and editing require internet |
-| Backups | Daily GitHub Actions export of app tables |
+| Backups | Weekly GitHub Actions export of app tables |
 
 Supabase Free includes a 500 MB database, which is ample for vocabulary and review history. Free projects may pause after about a week of low activity and do not include automatic backups, so the scheduled export is required.
 
@@ -85,7 +85,7 @@ Two tables, both owned by `user_id`.
 
 - The browser uses Supabase's **publishable key** only. It is safe to ship because RLS restricts access.
 - Every table has RLS enabled with policies requiring `user_id = auth.uid()` for select, insert, update, and delete.
-- Table grants are limited to the `authenticated` role; the `anon` role gets no app-table access.
+- App-table access is granted to the `authenticated` role; `anon` gets no access. The server-side `service_role` has `SELECT` access for backups and bypasses RLS.
 - The Supabase **secret key** is never shipped to the browser. It is used only by the backup job and stored in GitHub Actions Secrets.
 
 ## UI state and feedback

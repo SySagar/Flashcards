@@ -88,6 +88,8 @@ The local workspace keeps both repositories side-by-side under `/home/sagar/work
 
 Keep the app/source repository public if you prefer; the **backup destination repository must be private**. In the public app repository, open **Settings → Secrets and variables → Actions** and add:
 
+Before rerunning the export, apply `supabase/migrations/0004_backup_service_role_read.sql` in the live Supabase project's SQL Editor. It grants the server-side `service_role` SELECT access to `cards` and `review_log`; the backup key bypasses RLS but still requires table-level grants.
+
 First create a private GitHub repository named `Flashcards-Backups` under the same owner, with no README/license/gitignore initialization. Push the prepared local sibling repo:
 
 ```bash

@@ -50,6 +50,8 @@ Build the vocabulary PWA in five phases. Each phase ends with a working, verifia
 
 - [x] Add a GitHub Actions workflow with a weekly cron and `workflow_dispatch`.
 - [x] Export `cards` and `review_log` as compressed JSON via the Supabase API.
+- [x] Add SELECT grants for the server-side `service_role` backup key.
+- [ ] Apply `0004_backup_service_role_read.sql` to the live Supabase project.
 - [ ] Store the secret key in GitHub Actions Secrets only.
 - [x] Save backups to a separate private GitHub repository (rolling 14-week snapshot).
 - [ ] Perform one restore test into a scratch table or project.
