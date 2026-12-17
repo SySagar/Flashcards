@@ -117,7 +117,8 @@ Card CRUD uses the Supabase API directly.
 
 ## Backups
 
-- GitHub Actions scheduled workflow, daily, plus manual `workflow_dispatch`.
-- Exports the `cards` and `review_log` tables as compressed JSON through the Supabase API.
-- Backup destination is private (private repo or private artifact/Drive); dumps contain personal data.
+- GitHub Actions scheduled workflow, weekly on Sunday at 04:00 IST with a buffer before review-log retention, plus manual `workflow_dispatch`.
+- Exports the `cards` and `review_log` tables as paginated, compressed JSON through the Supabase API.
+- Compressed exports are pushed to a separate private GitHub repository, which keeps 14 weekly snapshots by force-rewriting a rolling branch.
+- Restore tests use a disposable Supabase project and remap exported rows to that project's scratch Auth user.
 - The Supabase CLI full dump is a later option if schema-level recovery is ever needed.

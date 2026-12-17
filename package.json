@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "icons": "node scripts/generate-icons.mjs",
     "test": "vitest run",
+    "test:backup": "node --test scripts/backup-supabase.node-test.mjs",
     "test:watch": "vitest"
   },
   "dependencies": {

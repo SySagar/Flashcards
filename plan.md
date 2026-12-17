@@ -39,19 +39,19 @@ Build the vocabulary PWA in five phases. Each phase ends with a working, verifia
 ## Phase 4 — PWA and deployment
 
 - [x] Add web manifest, icons, and service worker for static assets.
-- [ ] Deploy to Cloudflare Pages (free address).
-- [ ] Install on iPhone via Safari -> Share -> **Add to Home Screen**.
-- [ ] Sign in on phone and computer; confirm the same cards and progress.
-- [ ] Test adding a word on one device and reviewing it on the other.
+- [x] Deploy to Cloudflare Pages (free address).
+- [x] Install on iPhone via Safari -> Share -> **Add to Home Screen**.
+- [x] Sign in on phone and computer; confirm the same cards and progress.
+- [x] Test adding a word on one device and reviewing it on the other.
 
 **Done when:** the same account sees identical data across devices and the Home Screen app works.
 
 ## Phase 5 — Backups
 
-- [ ] Add a GitHub Actions workflow with a daily cron and `workflow_dispatch`.
-- [ ] Export `cards` and `review_log` as compressed JSON via the Supabase API.
+- [x] Add a GitHub Actions workflow with a weekly cron and `workflow_dispatch`.
+- [x] Export `cards` and `review_log` as compressed JSON via the Supabase API.
 - [ ] Store the secret key in GitHub Actions Secrets only.
-- [ ] Save backups to a private destination.
+- [x] Save backups to a separate private GitHub repository (rolling 14-week snapshot).
 - [ ] Perform one restore test into a scratch table or project.
 
 **Done when:** a backup can be produced on demand and restored.
@@ -64,7 +64,7 @@ Build the vocabulary PWA in five phases. Each phase ends with a working, verifia
 - Review history is stored with every review.
 - One account sees the same data on iPhone and computer.
 - App installs to the iPhone Home Screen.
-- Daily backup workflow runs and its output can be restored.
+- Weekly backup workflow runs and its output can be restored.
 
 ## Constraints to keep
 

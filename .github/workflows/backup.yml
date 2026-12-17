@@ -1,0 +1,57 @@
+name: Supabase backup
+
+on:
+  schedule:
+    # Saturday 22:30 UTC (Sunday 04:00 IST), before the 23:45 UTC log purge.
+    - cron: '30 22 * * 6'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supabase-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require backup destination configuration
+        env:
+          BACKUP_REPOSITORY: ${{ vars.BACKUP_REPOSITORY }}
+          BACKUP_REPO_TOKEN: ${{ secrets.BACKUP_REPO_TOKEN }}
+        run: |
+          if [[ -z "$BACKUP_REPOSITORY" || -z "$BACKUP_REPO_TOKEN" ]]; then
+            echo "Configure the BACKUP_REPOSITORY variable and BACKUP_REPO_TOKEN secret." >&2
+            exit 1
+          fi
+
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Export and compress Supabase tables
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: node scripts/backup-supabase.mjs
+
+      - name: Check out private backup repository
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.BACKUP_REPOSITORY }}
+          ref: main
+          token: ${{ secrets.BACKUP_REPO_TOKEN }}
+          path: backup-repo
+
+      - name: Publish rolling backup snapshot
+        env:
+          BACKUP_REPOSITORY: ${{ vars.BACKUP_REPOSITORY }}
+          BACKUP_REPOSITORY_PATH: backup-repo
+          BACKUP_REPO_TOKEN: ${{ secrets.BACKUP_REPO_TOKEN }}
+        run: node scripts/publish-backup.mjs

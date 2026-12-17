@@ -72,10 +72,65 @@ The production build includes a web app manifest, Home Screen icons, and a Workb
 6. In Supabase **Authentication → URL Configuration**, set the **Site URL** to that address.
 7. On iPhone, open the address in Safari, tap **Share → Add to Home Screen**, keep **Open as Web App** enabled, and add it.
 
+## Backups (Phase 5)
+
+The GitHub Actions workflow at `.github/workflows/backup.yml` runs weekly on Sunday at 04:00 IST (Saturday 22:30 UTC), with a buffer before Supabase's 23:45 UTC review-log cleanup. It can also be started manually with **Actions → Supabase backup → Run workflow**. It exports all rows from `cards` and `review_log` using stable ID pagination, compresses them as a versioned `.json.gz` archive, and pushes it into a separate private repository. That repository keeps a rolling snapshot of the 14 newest weekly backups (about three months) and rewrites its branch on each run to avoid unbounded backup history. The local `backups/` directory is gitignored.
+
+The local workspace keeps both repositories side-by-side under `/home/sagar/work/`:
+
+```text
+/home/sagar/work/
+├── flashcards/          # app source (can remain public)
+└── flashcards-backups/  # private backup destination
+```
+
+### Configure the workflow
+
+Keep the app/source repository public if you prefer; the **backup destination repository must be private**. In the public app repository, open **Settings → Secrets and variables → Actions** and add:
+
+First create a private GitHub repository named `Flashcards-Backups` under the same owner, with no README/license/gitignore initialization. Push the prepared local sibling repo:
+
+```bash
+cd /home/sagar/work/flashcards-backups
+git remote add origin git@github.com:SySagar/Flashcards-Backups.git
+git push -u origin main
+```
+
+The dedicated `main` branch must allow force-pushes because each weekly run replaces it with the latest rolling snapshot.
+
+- `SUPABASE_URL` — the project URL.
+- `SUPABASE_SECRET_KEY` — the Supabase secret key (or legacy `service_role` key). Never use the publishable key here. This secret is only read by the backup job and must not be added to Cloudflare or committed to Git.
+- `BACKUP_REPO_TOKEN` — a fine-grained GitHub token with access limited to the private backup repository and **Contents: Read and write** permission.
+
+Also add the Actions repository variable `BACKUP_REPOSITORY` with the destination in `owner/repository` format, for example `SySagar/Flashcards-Backups`. The workflow verifies the destination is private before publishing. It uses Node.js 24 and has read-only permissions on the source repository; the fine-grained token is used only for the backup repository.
+
+### Run a restore test
+
+Use a **separate disposable Supabase project**, never the live project:
+
+1. Apply the project's migrations to the scratch project and create a scratch Auth user.
+2. Clone the private backup repository, or download the desired `.json.gz` file from its `backups/` folder.
+3. Find the scratch Auth user's UUID in **Authentication → Users**.
+4. With Node.js 24 installed, run the restore utility from the repository root, pointing it only at the scratch project:
+
+   ```bash
+   RESTORE_CONFIRM_SCRATCH=YES \
+   SUPABASE_URL=https://<scratch-project-ref>.supabase.co \
+   SUPABASE_SECRET_KEY=<scratch-project-secret-key> \
+   RESTORE_USER_ID=<scratch-auth-user-uuid> \
+   BACKUP_FILE=../flashcards-backups/backups/flashcards-<timestamp>.json.gz \
+   node scripts/restore-scratch.mjs
+   ```
+
+   The utility refuses to target the source project, maps the exported `user_id` values to the scratch user, restores cards before review logs, and reports restored row counts. Confirm those counts match the archive's `row_counts` and inspect the scratch tables before considering the restore test complete. Delete the scratch project afterward.
+
+The rolling backup repository keeps the newest 14 weekly exports. Download a file elsewhere if you need a separate long-term copy.
+
 ## Tests
 
 ```bash
 npm test          # single run
+npm run test:backup # backup export tests
 npm run test:watch
 ```
 
@@ -86,7 +141,7 @@ npm run test:watch
 | 1 | Supabase schema, RLS, review function | Done |
 | 2 | React app, sign-in, word management | Done |
 | 3 | Study flow and FSRS scheduling | Done |
-| 4 | PWA and deployment | PWA built; deployment and device verification pending |
-| 5 | Backups | Not started |
+| 4 | PWA and deployment | Done |
+| 5 | Backups | Workflow and restore utility built; GitHub secrets and scratch restore test pending |
 
 See `architecture.md` for the design and `plan.md` for the build steps.
