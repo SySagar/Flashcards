@@ -112,7 +112,7 @@ Card CRUD uses the Supabase API directly.
 
 - Served over HTTPS by Cloudflare Pages.
 - Manifest and icons provide the Home Screen experience.
-- Static assets are cached by a service worker; cards and review data always come from Supabase, which remains the source of truth.
+- `vite-plugin-pwa` (Workbox) generates the service worker and precaches the static app shell at build time. Supabase API responses are not cached, so cards and review data always come from the cloud.
 - Install flow on iPhone: Safari -> Share -> **Add to Home Screen**, keeping **Open as Web App** enabled.
 
 ## Backups

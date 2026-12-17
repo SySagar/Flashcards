@@ -38,7 +38,7 @@ Build the vocabulary PWA in five phases. Each phase ends with a working, verifia
 
 ## Phase 4 — PWA and deployment
 
-- [ ] Add web manifest, icons, and service worker for static assets.
+- [x] Add web manifest, icons, and service worker for static assets.
 - [ ] Deploy to Cloudflare Pages (free address).
 - [ ] Install on iPhone via Safari -> Share -> **Add to Home Screen**.
 - [ ] Sign in on phone and computer; confirm the same cards and progress.
