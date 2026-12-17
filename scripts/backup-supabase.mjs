@@ -34,7 +34,14 @@ export async function fetchTable(table, { url, secretKey, fetchImpl = fetch }) {
     })
 
     if (!response.ok) {
-      throw new Error(`Supabase export for ${table} failed with HTTP ${response.status}`)
+      const errorPayload = await response.json().catch(() => null)
+      const errorCode = typeof errorPayload?.code === 'string' ? `${errorPayload.code}: ` : ''
+      const errorMessage = typeof errorPayload?.message === 'string'
+        ? errorPayload.message.replaceAll(secretKey, '[redacted]').slice(0, 240)
+        : 'No error detail returned'
+      throw new Error(
+        `Supabase export for ${table} failed with HTTP ${response.status} (${errorCode}${errorMessage})`,
+      )
     }
 
     const page = await response.json()

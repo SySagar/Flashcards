@@ -42,6 +42,20 @@ test('supports the legacy service-role JWT authorization header', async () => {
   })
 })
 
+test('reports Supabase error details without leaking the secret', async () => {
+  await assert.rejects(
+    fetchTable('cards', {
+      url: 'https://example.supabase.co',
+      secretKey: 'sb_secret_do-not-print',
+      fetchImpl: async () => Response.json(
+        { code: 'PGRST301', message: 'Invalid API key' },
+        { status: 401 },
+      ),
+    }),
+    /HTTP 401 \(PGRST301: Invalid API key\)/,
+  )
+})
+
 test('creates a gzip archive with both tables and row counts', async () => {
   const fetchImpl = async (url) => {
     const table = new URL(url).pathname.split('/').at(-1)
